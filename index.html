@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEX TAP</title>
+<meta name="description" content="NEX TAP - 두 세트로 나누는 자동 탭 앱. 1번은 계속 반복, 2번은 정한 시간마다 실행.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230c100e'/%3E%3Cpath fill='%23c6f135' fill-rule='evenodd' d='M12 3.5 20.5 12 12 20.5 3.5 12Z M12 6.5 6.5 12 12 17.5 17.5 12Z'/%3E%3Ccircle cx='12' cy='12' r='2' fill='%23c6f135'/%3E%3C/svg%3E">
+<style>
+  /* 한 단 세로 배치: 이름 → 소개 → 기능 → 링크 → 문의 */
+  :root {
+    color-scheme: dark;
+    --bg: #0c100e; --panel: #151a17; --line: #2a322d;
+    --text: #f4f6ef; --muted: #a4aea6; --accent: #c6f135; --on-accent: #10140c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", "Noto Sans KR", sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 56px 20px 72px; display: grid; gap: 40px; }
+  header { display: grid; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand svg { width: 52px; height: 52px; flex: none; }
+  h1 { margin: 0; font-size: 34px; letter-spacing: .02em; line-height: 1.1; }
+  .tag { margin: 0; color: var(--accent); font-weight: 700; }
+  .lead { margin: 0; color: var(--muted); }
+  h2 { margin: 0 0 10px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 10px 18px; border-radius: 10px; text-decoration: none; font-weight: 700;
+    border: 1px solid var(--line); color: var(--text); background: var(--panel); }
+  .btn.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .en { color: var(--muted); font-size: 14px; }
+  footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding-top: 20px; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect width="24" height="24" rx="6" fill="#151a17"/>
+        <path fill="#c6f135" fill-rule="evenodd" d="M12 3.5 20.5 12 12 20.5 3.5 12Z M12 6.5 6.5 12 12 17.5 17.5 12Z"/>
+        <circle cx="12" cy="12" r="2" fill="#c6f135"/>
+      </svg>
+      <h1>NEX TAP</h1>
+    </div>
+    <p class="tag">듀얼 오토 클릭커</p>
+    <p class="lead">두 세트로 나누는 자동 탭 앱입니다. 1번 세트는 계속 반복하고, 2번 세트는 정한 시간마다 끼어들어 실행합니다.</p>
+  </header>
+
+  <section>
+    <h2>주요 기능</h2>
+    <ul>
+      <li>다른 앱 위에 뜨는 한 줄 제어 바에서 포인트 추가, 재생, 정지, 저장</li>
+      <li>터치 녹화: 1번·2번 세트를 고른 뒤 누르고 민 그대로 포인트로 저장</li>
+      <li>꺾는 점을 넣은 스와이프, 간격과 누르는 시간 직접 입력</li>
+      <li>빠른 설정 타일로 마지막 스크립트 바로 열기</li>
+      <li>라임·퍼플·민트 색 테마, 5개 언어 지원</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>링크</h2>
+    <div class="links">
+      <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.nextap.autoclicker">Google Play에서 받기</a>
+      <a class="btn" href="https://claude.ai/artifact/3EyuYTvZVnBEAUG3K4uEtL">개인정보처리방침</a>
+    </div>
+  </section>
+
+  <section class="en" lang="en">
+    <h2>English</h2>
+    <p style="margin:0">NEX TAP is a dual auto clicker for Android. Set 1 repeats continuously; set 2 runs at the interval you choose. Edit points from a control bar over any app, record touches, add bend points to swipes, and open your last script from a Quick Settings tile.</p>
+  </section>
+
+  <footer>
+    <p style="margin:0">문의 · Contact: risyao86@gmail.com</p>
+  </footer>
+</main>
+</body>
+</html>
