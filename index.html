@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NEX TAP</title>
-<meta name="description" content="NEX TAP - 두 세트로 나누는 자동 탭 앱. 1번은 계속 반복, 2번은 정한 시간마다 실행.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230c100e'/%3E%3Cpath fill='%23c6f135' fill-rule='evenodd' d='M12 3.5 20.5 12 12 20.5 3.5 12Z M12 6.5 6.5 12 12 17.5 17.5 12Z'/%3E%3Ccircle cx='12' cy='12' r='2' fill='%23c6f135'/%3E%3C/svg%3E">
+<title>ATAPLAN - 디푸리 · NEX TAP</title>
+<meta name="description" content="ATAPLAN이 만든 앱: 영수증으로 나누는 정산 앱 디푸리, 듀얼 오토 클릭커 NEX TAP.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23151a17'/%3E%3Cpath d='M6 18 12 6l6 12M8.6 14h6.8' fill='none' stroke='%23f4f6ef' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
-  /* 한 단 세로 배치: 이름 → 소개 → 기능 → 링크 → 문의 */
+  /* 한 단 세로 배치: 개발자 이름 → 앱 목록 → 앱별(소개 → 기능 → 링크) → 문의 */
   :root {
     color-scheme: dark;
     --bg: #0c100e; --panel: #151a17; --line: #2a322d;
@@ -20,10 +20,15 @@
   header { display: grid; gap: 12px; }
   .brand { display: flex; align-items: center; gap: 14px; }
   .brand svg { width: 52px; height: 52px; flex: none; }
-  h1 { margin: 0; font-size: 34px; letter-spacing: .02em; line-height: 1.1; }
+  h1 { margin: 0; font-size: 22px; letter-spacing: .06em; line-height: 1.2; }
+  .top nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .app { display: grid; gap: 32px; border-top: 1px solid var(--line); padding-top: 40px; scroll-margin-top: 8px; }
+  .dipuri { --accent: #a594ff; --on-accent: #14102b; }
+  .brand img { width: 52px; height: 52px; flex: none; border-radius: 13px; }
+  h2 { margin: 0; font-size: 34px; letter-spacing: .02em; line-height: 1.1; }
   .tag { margin: 0; color: var(--accent); font-weight: 700; }
   .lead { margin: 0; color: var(--muted); }
-  h2 { margin: 0 0 10px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  h3 { margin: 0 0 10px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
   ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
   .links { display: flex; flex-wrap: wrap; gap: 12px; }
   .btn { display: inline-block; padding: 10px 18px; border-radius: 10px; text-decoration: none; font-weight: 700;
@@ -37,6 +42,43 @@
 </head>
 <body>
 <main>
+  <header class="top">
+    <h1>ATAPLAN</h1>
+    <p class="lead">생활에 바로 쓰는 안드로이드 앱을 만듭니다.</p>
+    <nav aria-label="앱 목록"><a href="#dipuri">디푸리</a><a href="#nextap">NEX TAP</a></nav>
+  </header>
+
+  <article class="app dipuri" id="dipuri">
+  <header>
+    <div class="brand">
+      <img src="data:image/png;base64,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" alt="" width="52" height="52">
+      <h2>디푸리</h2>
+    </div>
+    <p class="tag">영수증으로 나누는 모임 정산</p>
+    <p class="lead">영수증을 찍으면 메뉴와 금액을 읽어 와서, 누가 무엇을 먹었는지에 맞게 나눠 주는 정산 앱입니다.</p>
+  </header>
+
+  <section>
+    <h3>주요 기능</h3>
+    <ul>
+      <li>영수증 스캔: 메뉴, 단가, 수량, 금액을 자동으로 입력</li>
+      <li>1차, 2차, 3차마다 참여 인원을 다르게 정해서 정산</li>
+      <li>직접 입력: 단가와 수량만 넣으면 금액 자동 계산</li>
+      <li>1원, 10원, 100원, 1천원 단위로 반올림, 총액은 정확하게</li>
+      <li>찍은 영수증은 갤러리의 디푸리 앨범에 저장</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>링크</h3>
+    <div class="links">
+      <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.dipuri.jeongsan">Google Play에서 받기</a>
+      <a class="btn" href="https://claude.ai/artifact/HuwZCNivU8RnbNYUJF7UsE">개인정보처리방침</a>
+    </div>
+  </section>
+  </article>
+
+  <article class="app" id="nextap">
   <header>
     <div class="brand">
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -44,14 +86,14 @@
         <path fill="#c6f135" fill-rule="evenodd" d="M12 3.5 20.5 12 12 20.5 3.5 12Z M12 6.5 6.5 12 12 17.5 17.5 12Z"/>
         <circle cx="12" cy="12" r="2" fill="#c6f135"/>
       </svg>
-      <h1>NEX TAP</h1>
+      <h2>NEX TAP</h2>
     </div>
     <p class="tag">듀얼 오토 클릭커</p>
     <p class="lead">두 세트로 나누는 자동 탭 앱입니다. 1번 세트는 계속 반복하고, 2번 세트는 정한 시간마다 끼어들어 실행합니다.</p>
   </header>
 
   <section>
-    <h2>주요 기능</h2>
+    <h3>주요 기능</h3>
     <ul>
       <li>다른 앱 위에 뜨는 한 줄 제어 바에서 포인트 추가, 재생, 정지, 저장</li>
       <li>터치 녹화: 1번·2번 세트를 고른 뒤 누르고 민 그대로 포인트로 저장</li>
@@ -62,7 +104,7 @@
   </section>
 
   <section>
-    <h2>링크</h2>
+    <h3>링크</h3>
     <div class="links">
       <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.nextap.autoclicker">Google Play에서 받기</a>
       <a class="btn" href="https://claude.ai/artifact/3EyuYTvZVnBEAUG3K4uEtL">개인정보처리방침</a>
@@ -70,9 +112,11 @@
   </section>
 
   <section class="en" lang="en">
-    <h2>English</h2>
+    <h3>English</h3>
     <p style="margin:0">NEX TAP is a dual auto clicker for Android. Set 1 repeats continuously; set 2 runs at the interval you choose. Edit points from a control bar over any app, record touches, add bend points to swipes, and open your last script from a Quick Settings tile.</p>
   </section>
+
+  </article>
 
   <footer>
     <p style="margin:0">문의 · Contact: risyao86@gmail.com</p>
